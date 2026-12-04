@@ -76,14 +76,16 @@ CI runs the Rust and UI checks on Linux, Windows and macOS, the browser smoke te
 
 - `apps/desktop`: React + TypeScript frontend prototype (Tauri integration planned).
 - `crates/kaya-core`: Rust audio-buffer primitives and binary WAV inspection.
-- `docs`: [architecture](docs/ARCHITECTURE.md) and [roadmap](docs/ROADMAP.md).
+- `docs`: [architecture](docs/ARCHITECTURE.md), [WAV parsing policy](docs/WAV_PARSING.md), [roadmap](docs/ROADMAP.md) and [next steps](docs/NEXT_STEPS.md).
 
 ## What's next
 
-1. Unify the Rust and browser engines and add cross-implementation tests.
-2. Harden the RIFF/WAVE parser against ambiguous or malicious chunks.
-3. Wrap the app in Tauri with a Rust bridge.
-4. Add a non-destructive processing pipeline with operation history and export.
+Development is paused. [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) records the current state and the order to resume in:
+
+1. Fix UI edge cases and make the remaining lint rules blocking (#17).
+2. Review secret-data handling and verify no network egress (#15).
+3. Unify the Rust and browser engines behind a Tauri desktop app (#14).
+4. Add a non-destructive processing pipeline with operation history and export (#3).
 5. Extend the steganography lab with robustness tests (noise, resampling, compression) and structured experiment reports.
 
 See [docs/ROADMAP.md](docs/ROADMAP.md) for the full milestone list.
