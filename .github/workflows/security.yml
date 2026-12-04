@@ -1,0 +1,47 @@
+name: Security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 3 * * 1' # weekly, Monday 03:23 UTC, to catch newly published advisories
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-review:
+    name: Dependency review (new vulnerabilities and licences)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+          allow-licenses: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD, Zlib, Unicode-3.0, Unlicense, CC0-1.0, BlueOak-1.0.0, CC-BY-4.0, Python-2.0
+
+  audit:
+    name: Known vulnerabilities and licence allow-list
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install
+      - name: npm audit (high and critical fail)
+        working-directory: apps/desktop
+        run: npm audit --audit-level=high
+      - name: cargo audit (RustSec advisories)
+        run: |
+          cargo install cargo-audit --locked
+          cargo audit
+      - name: Licence allow-list (all npm and Cargo packages)
+        run: node scripts/check-licenses.mjs
