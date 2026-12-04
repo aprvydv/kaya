@@ -2,7 +2,14 @@
 
 ## Present state
 
-KAYA includes a standalone Rust sample-buffer library and a React/Vite browser prototype. They are not connected yet. The browser uses built-in Web Audio decoding and native audio playback for a genuine local-file waveform preview.
+KAYA includes a standalone Rust library (sample-buffer primitives and binary WAV inspection) and a React/Vite browser prototype. They are not connected yet, so WAV parsing currently exists in both.
+
+The browser prototype has two data paths:
+
+- **Decoded audio** (Web Audio) drives playback, the waveform, the spectrogram and signal statistics.
+- **Original file bytes** drive WAV metadata, the SHA-256 hash, the PCM sample inspector, LSB embedding/extraction and the before/after comparison, so these never depend on browser decoding.
+
+Heavy work (spectrogram STFT and full-track comparison) runs in cancellable Web Workers. Fixed memory limits guard source, decoded PCM and steganography buffers; there is no streaming import yet.
 
 ## Target architecture
 
