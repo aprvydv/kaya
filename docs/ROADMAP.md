@@ -1,5 +1,7 @@
 # Roadmap
 
+> Development is paused (December 2026). See [NEXT_STEPS.md](NEXT_STEPS.md) for the current state and where to resume.
+
 ## Milestone 0 — Repository and working prototype
 
 - [x] Rust workspace with tested AudioBuffer primitive (CI runs tests)
@@ -16,8 +18,13 @@
 - [x] Sample value inspector (bit-accurate 8/16/24/32-bit integer PCM, raw bytes and offsets)
 - [x] Off-main-thread spectrogram and comparison (cancellable Web Workers)
 - [x] Memory limits for source, decoded PCM and steganography buffers
-- [ ] Hardened RIFF/WAVE parser for ambiguous or malicious chunks (#13)
+- [x] Hardened RIFF/WAVE parser with one documented policy in Rust and browser, shared corpus and fuzzing (#13)
 - [ ] Unified Rust and browser engines with cross-implementation tests (#14)
+
+## Engineering
+
+- [x] Reproducible builds (lockfiles, pinned toolchain) and cross-platform CI with lint, browser smoke tests and dependency/licence audits (#16)
+- [ ] Make the React Compiler lint rules blocking once #17 lands
 
 ## Milestone 2 — Reproducible audio operations
 
