@@ -1,17 +1,30 @@
 version: 2
+# Project is paused (see docs/NEXT_STEPS.md). Updates are monthly and major versions
+# are ignored so only low-risk minor/patch and security fixes arrive while paused.
+# When resuming, delete the `ignore` blocks to see major upgrades again.
 updates:
   - package-ecosystem: npm
     directory: /apps/desktop
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: cargo
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    ignore:
+      # Most Rust crates are 0.x, where a "minor" bump (e.g. sha2 0.10 -> 0.11) is breaking.
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
