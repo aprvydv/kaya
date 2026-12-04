@@ -1,0 +1,4 @@
+# Keep LF everywhere so Windows CI sees the same bytes as Linux/macOS
+# (rustfmt checks, the shared WAV corpus and its up-to-date test depend on it).
+* text=auto eol=lf
+*.wav binary

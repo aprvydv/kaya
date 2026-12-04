@@ -1,0 +1,6 @@
+# Pinned so local builds and CI use the same compiler, rustfmt and clippy.
+# Bump deliberately (and fix any new lints) rather than tracking "stable".
+[toolchain]
+channel = "1.97.0"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

@@ -44,18 +44,26 @@ npm run dev
 
 Select a local WAV file. Everything runs in your browser; your file is not uploaded to a server.
 
-## Tests
+## Tests and checks
 
 ```bash
-# Browser DSP, parsing, steganography and limit tests
 cd apps/desktop
-node --experimental-strip-types --test tests/*.test.mjs
+npm ci                 # exact versions from package-lock.json
+npm run typecheck
+npm run lint
+npm test               # DSP, parsing, steganography, limits and WAV parity tests
+npm run e2e            # Playwright smoke tests against a production build
 
-# Rust core (requires the stable Rust toolchain), from the repository root
-cargo test --workspace
+# Rust core, from the repository root (toolchain pinned in rust-toolchain.toml)
+cargo fmt --all --check
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo test --workspace --locked
+
+# Licence allow-list for every npm and Cargo dependency
+node scripts/check-licenses.mjs
 ```
 
-CI runs both suites and a production build of the frontend on every push and pull request.
+CI runs the Rust and UI checks on Linux, Windows and macOS, the browser smoke tests on Linux, and dependency audits (npm, RustSec, licences) on every pull request and weekly. Passing these checks does not make KAYA a validated or production-ready forensic tool.
 
 ## Product principles
 
