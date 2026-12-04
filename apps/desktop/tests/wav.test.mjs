@@ -53,3 +53,19 @@ test('source hash changes with source bytes',async()=>{
   new Uint8Array(b)[44]=1
   assert.notEqual((await inspectWaveFile(a)).sha256,(await inspectWaveFile(b)).sha256)
 })
+test('accepts exactly 1024 chunks and rejects 1025',async()=>{
+  const build=n=>{
+    const junk=n-2, b=new Uint8Array(12+junk*8+24+8+2), v=new DataView(b.buffer)
+    const text=(i,s)=>{ for(let j=0;j<s.length;j++) b[i+j]=s.charCodeAt(j) }
+    text(0,'RIFF');v.setUint32(4,b.length-8,true);text(8,'WAVE')
+    let p=12
+    for(let i=0;i<junk;i++){text(p,'JUNK');p+=8}
+    text(p,'fmt ');v.setUint32(p+4,16,true);v.setUint16(p+8,1,true);v.setUint16(p+10,1,true)
+    v.setUint32(p+12,44100,true);v.setUint32(p+16,88200,true);v.setUint16(p+20,2,true);v.setUint16(p+22,16,true);p+=24
+    text(p,'data');v.setUint32(p+4,2,true)
+    return b.buffer
+  }
+  const m=await inspectWaveFile(build(1024))
+  assert.equal(m.chunks.length,1024)
+  await assert.rejects(inspectWaveFile(build(1025)),e=>e.code==='TooManyChunks')
+})
